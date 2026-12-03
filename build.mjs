@@ -1,6 +1,9 @@
 // Builds the static site into docs/ (served by GitHub Pages at ourtimeless.online).
 // Each pages/*.html starts with a front-matter line: <!-- title | description | nav-key -->
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// Stylesheet link carries a hash of its contents, so phones never mix a new page with an old cached stylesheet.
+const CSS_V = createHash('sha256').update(readFileSync('style.css')).digest('hex').slice(0, 10);
 
 const SITE = 'https://ourtimeless.online';
 const BOT = 'https://t.me/OurTimeless_bot';
@@ -61,7 +64,7 @@ const page = (body, title, desc, key, path) => `<!doctype html>
 <meta name="twitter:image" content="${SITE}/img/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${CSS_V}">
 ${key === 'index' ? `<script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', name: 'OurTimeless', alternateName: 'Time', url: SITE, logo: `${SITE}/img/icon-512.png`, sameAs: ['https://x.com/OurTimelesss', 'https://t.me/ourtimelessbot', BOT] },
@@ -80,7 +83,7 @@ ${footer}
 
 const urls = [];
 for (const f of readdirSync('pages').filter((f) => f.endsWith('.html'))) {
-  const raw = readFileSync(`pages/${f}`, 'utf8');
+  const raw = readFileSync(`pages/${f}`, 'utf8').replace(/\r\n/g, '\n');
   const m = raw.match(/^<!--\s*(.*?)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*-->\n/);
   if (!m) throw new Error(`missing front matter in ${f}`);
   const [, title, desc, key] = m;
