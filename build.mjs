@@ -19,6 +19,7 @@ const NAV = [['index', '/', 'Home'], ['how', '/how-it-works', 'How it works'], [
 const header = (key) => `<header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/img/icon-180.png" alt="" width="30" height="30">Time</a>
   <nav class="nav" aria-label="Main">${NAV.map(([k, h, t]) => `<a href="${h}"${k === key ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <a class="xlink" href="https://x.com/OurTimelesss" target="_blank" rel="noopener" aria-label="Time on X: @OurTimelesss"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@OurTimelesss</span></a>
   <a class="btn sm" href="${BOT}">Open in Telegram</a>
 </div></header>`;
 
@@ -30,7 +31,7 @@ const footer = `<footer><div class="wrap">
     </div>
     <div><h4>Product</h4><a href="/how-it-works">How it works</a><a href="/#features">Features</a><a href="/#faq">FAQ</a><a href="${BOT}">Open the app</a></div>
     <div><h4>Company</h4><a href="/about">About</a><a href="/safety">Safety</a><a href="/contact">Contact</a></div>
-    <div><h4>Official links</h4><a href="https://x.com/Ourtimelessbot">X · @Ourtimelessbot</a><a href="https://t.me/ourtimelessbot">Telegram channel</a><a href="${BOT}">Bot · @OurTimeless_bot</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
+    <div><h4>Official links</h4><a href="https://x.com/OurTimelesss">X · @OurTimelesss</a><a href="https://t.me/ourtimelessbot">Telegram channel</a><a href="${BOT}">Bot · @OurTimeless_bot</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>
   </div>
   <div class="fine">
     $TIME are in-app points. They are not money, not a cryptocurrency and not an investment, and they have no cash value. TIME Age is an estimate, not an official Telegram figure. Time is an independent app and is not affiliated with, endorsed by or sponsored by Telegram.<br>
@@ -56,14 +57,14 @@ const page = (body, title, desc, key, path) => `<!doctype html>
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:image" content="${SITE}/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@Ourtimelessbot">
+<meta name="twitter:site" content="@OurTimelesss">
 <meta name="twitter:image" content="${SITE}/img/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 ${key === 'index' ? `<script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Organization', name: 'OurTimeless', alternateName: 'Time', url: SITE, logo: `${SITE}/img/icon-512.png`, sameAs: ['https://x.com/Ourtimelessbot', 'https://t.me/ourtimelessbot', BOT] },
+    { '@type': 'Organization', name: 'OurTimeless', alternateName: 'Time', url: SITE, logo: `${SITE}/img/icon-512.png`, sameAs: ['https://x.com/OurTimelesss', 'https://t.me/ourtimelessbot', BOT] },
     { '@type': 'SoftwareApplication', name: 'Time', applicationCategory: 'LifestyleApplication', operatingSystem: 'Telegram', url: BOT, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   ] })}</script>` : ''}
 </head>

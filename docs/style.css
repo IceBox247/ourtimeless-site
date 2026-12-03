@@ -98,3 +98,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;margin-top:40px;colo
 .fine{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;line-height:1.6}
 @media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 .page .grid .card,.page .steps .card{margin:0}
+.xlink{display:inline-flex;align-items:center;gap:7px;color:var(--text);font-weight:600;font-size:14px;background:var(--surface2);border-radius:11px;padding:8px 12px;white-space:nowrap}
+.xlink:hover{text-decoration:none;filter:brightness(1.2)}
+@media (max-width:760px){.xlink{margin-left:auto}.top .btn{margin-left:0}}
+@media (max-width:430px){.top .wrap{gap:10px}.xlink span{display:none}.xlink{padding:9px 10px}}
